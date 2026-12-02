@@ -214,6 +214,17 @@ public class ZimbraServlet extends HttpServlet {
         super.service(request, response);
     }
 
+    /**
+     * Disable HTTP TRACE. The default {@link HttpServlet#doTrace} echoes the request
+     * headers back to the client (Cross-Site Tracing).
+     */
+    @Override
+    protected void doTrace(HttpServletRequest req, HttpServletResponse resp)
+    throws ServletException, IOException {
+        resp.setHeader("Allow", "GET, POST, PUT, DELETE, HEAD, OPTIONS");
+        resp.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED, "TRACE method not allowed");
+    }
+
     public static AuthToken getAuthTokenFromCookie(HttpServletRequest req, HttpServletResponse resp)
     throws IOException {
         return getAuthTokenFromHttpReq(req, resp, false, false);
